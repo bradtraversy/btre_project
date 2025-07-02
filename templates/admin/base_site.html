@@ -2,9 +2,15 @@
 {% load static %}
 
 {% block branding %}
-  <h1 id="head">
-    <img src="{% static 'img/logo.png' %}" alt="BT Real Estate" height="50" width="80" class="brand_img"> Admin Area
-  </h1>
+    <h1 id="head">
+      <img src="{% static 'img/logo.png' %}"
+          alt="BT Real Estate"
+          height="50"
+          width="80"
+          class="brand_img"
+          onerror="this.onerror=null; this.src='{{ STATIC_URL }}img/no-image.jpg';">
+      Admin Area
+    </h1>
 {% endblock %}
 {% block extrastyle %}
   <link rel="stylesheet" href="{% static 'css/admin.css' %}">
