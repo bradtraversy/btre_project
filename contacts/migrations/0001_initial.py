@@ -2,6 +2,7 @@
 
 import datetime
 from django.db import migrations, models
+from django.utils import timezone
 
 
 class Migration(migrations.Migration):
@@ -22,7 +23,7 @@ class Migration(migrations.Migration):
                 ('email', models.CharField(max_length=100)),
                 ('phone', models.CharField(max_length=100)),
                 ('message', models.TextField(blank=True)),
-                ('contact_date', models.DateTimeField(blank=True, default=datetime.datetime.now)),
+                ('contact_date', models.DateTimeField(blank=True, default=timezone.now())),
                 ('user_id', models.IntegerField(blank=True)),
             ],
         ),
