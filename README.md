@@ -1,10 +1,10 @@
 ﻿<div align="center">
 
-# ≡ƒÅá BT Real Estate ΓÇö Django App
+# 🏡 BT Real Estate — Django App
 
 ![Python](https://img.shields.io/badge/Python-3.8-blue.svg) ![Django](https://img.shields.io/badge/Django-2.2.13-092E20.svg) ![Conda](https://img.shields.io/badge/Conda-environment-green.svg)
 
-Simple and reliable realΓÇæestate listings built on Django ΓÇö browse, search, inquire, and manage properties with an admin back office.
+Simple and reliable real‑estate listings built on Django — browse, search, inquire, and manage properties with an admin back office.
 
 </div>
 
@@ -12,26 +12,27 @@ Simple and reliable realΓÇæestate listings built on Django ΓÇö browse, sea
 
 ---
 
-## ≡ƒôÜ Table of Contents
-- ≡ƒöÄ Overview
-- Γ£¿ Features
-- ≡ƒº░ Tech Stack
-- ≡ƒº¡ How It Works
-- ≡ƒº⌐ Architecture
-- ≡ƒùé∩╕Å Project Structure
-- Γ£à Prerequisites
-- ≡ƒÜÇ Quick Start (SQLite)
-- ≡ƒÉÿ Optional: PostgreSQL Setup
-- ≡ƒºæΓÇì≡ƒÆ╗ VS Code Tips
-- ≡ƒû╝∩╕Å Static & Media
-- ≡ƒöÉ Admin & Data
-- ≡ƒ¢á∩╕Å Troubleshooting
-- ≡ƒÜó Deployment Notes
-- ≡ƒöù References
+## 🧭 Table of Contents
+- [📌 Overview](#overview)
+- [🚀 Quick Start (SQLite)](#quick-start)
+- [🛠 Prerequisites](#prerequisites)
+- [🛢 Optional: PostgreSQL Setup](#postgresql-setup)
+- [📂 Project Structure](#project-structure)
+- [⚙️ How It Works](#how-it-works)
+- [🧱 Architecture](#architecture)
+- [🧰 Tech Stack](#tech-stack)
+- [🖼 Static & Media](#static-and-media)
+- [🔐 Admin & Data](#admin-and-data)
+- [💡 VS Code Tips](#vscode-tips)
+- [🐛 Troubleshooting](#troubleshooting)
+- [🚢 Deployment Notes](#deployment-notes)
+- [📚 References](#references)
 
 ---
 
-## ≡ƒöÄ Overview
+<a id="overview"></a>
+
+## 📌 Overview
 This repository contains a Django project (`btre`) separated into focused apps:
 - `pages`: landing, about
 - `listings`: property catalog, detail pages, search
@@ -39,41 +40,53 @@ This repository contains a Django project (`btre`) separated into focused apps:
 - `accounts`: login, register, logout, dashboard
 - `contacts`: inquiry form processing
 
-`btre/settings.py` defines the base configuration (PostgreSQL). A perΓÇædeveloper override `btre/local_settings.py` (gitΓÇæignored) switches local dev to SQLite safely.
+`btre/settings.py` defines the base configuration (PostgreSQL). A per‑developer override `btre/local_settings.py` (git‑ignored) switches local dev to SQLite safely.
 
-## Γ£¿ Features
+Tip: If you’re new here, start with 👉 [🚀 Quick Start (SQLite)](#quick-start).
+
+<a id="features"></a>
+
+## ✨ Features
 - Home and About pages with a clean UI
 - Listings grid, detail pages, and robust search (keyword/city/state/bedrooms/price)
 - User accounts: register, login, logout, dashboard
 - Contact/inquiry flow (email send stub ready to enable)
 - Admin panel to manage realtors and listings
 
-## ≡ƒº░ Tech Stack
+<a id="tech-stack"></a>
+
+## 🧰 Tech Stack
 - Django 2.2.13
 - Python 3.8 (Conda)
-- SQLite (dev) ΓåÆ PostgreSQL (prod)
+- SQLite (dev) → PostgreSQL (prod)
 - Pillow for images
 - Bootstrap, Font Awesome, Lightbox for frontend assets
 
-## ≡ƒº¡ How It Works
-- Requests route through `btre/urls.py` to perΓÇæapp `urls.py` modules.
+<a id="how-it-works"></a>
+
+## ⚙️ How It Works
+- Requests route through `btre/urls.py` to per‑app `urls.py` modules.
 - Views render templates under `templates/` using a shared `base.html` and partials.
 - `listings` queries model data and passes context to templates.
 - `contacts` persists inquiries; the email send is stubbed (ready to enable).
 - Media (uploaded photos) live under `media/` and are served in dev.
 
-## ≡ƒº⌐ Architecture
+<a id="architecture"></a>
+
+## 🧱 Architecture
 - Settings: `btre/settings.py` + `btre/local_settings.py` override
 - Templates: `templates/` (`base.html`, partials, app templates)
 - Static: `btre/static/` (CSS/JS/fonts/images)
 - Media: `media/` (runtime uploads)
 
 ```
-Client ΓåÆ urls.py ΓåÆ views.py ΓåÆ templates ΓåÆ response
-                 Γåÿ models.py Γåù
+Client → urls.py → views.py → templates → response
+              ↘ models.py
 ```
 
-## ≡ƒùé∩╕Å Project Structure
+<a id="project-structure"></a>
+
+## 📂 Project Structure
 ```
 btre_project/
   manage.py
@@ -106,14 +119,16 @@ btre_project/
     partials/_*.html
 ```
 
-## Γ£à Prerequisites
+<a id="prerequisites"></a>
+
+## 🛠 Prerequisites
 - Windows PowerShell (commands below use PowerShell)
 - Conda (Miniconda/Anaconda)
 - Optional: PostgreSQL 12+ (for Postgres mode)
 
 ### About `environment.yml` (optional)
-- Some teams choose not to commit `environment.yml` because Conda specs can be OS/solver specific and may include binary constraints that differ by platform. In those cases, contributors can either create the file locally or build the environment adΓÇæhoc.
-- This project works with either approach. If you donΓÇÖt have `environment.yml`, use one of the options below.
+- Some teams choose not to commit `environment.yml` because Conda specs can be OS/solver specific and may include binary constraints that differ by platform. In those cases, contributors can either create the file locally or build the environment ad‑hoc.
+- This project works with either approach. If you don't have `environment.yml`, use one of the options below.
 
 Create a local `environment.yml` (recommended for Conda users):
 
@@ -139,7 +154,7 @@ conda env create -f .\environment.yml
 conda activate btre
 ```
 
-Or, create the Conda env adΓÇæhoc (no file needed):
+Or, create the Conda env ad‑hoc (no file needed):
 
 ```powershell
 conda create -n btre -c conda-forge python=3.8 pillow=10.0.1 pytz=2018.5 psycopg2=2.8.6
@@ -147,7 +162,9 @@ conda activate btre
 pip install Django==2.2.13
 ```
 
-## ≡ƒÜÇ Quick Start (SQLite)
+<a id="quick-start"></a>
+
+## 🚀 Quick Start (SQLite)
 Local dev uses SQLite via `btre/local_settings.py`.
 
 ```powershell
@@ -188,18 +205,20 @@ python -m pip install --upgrade pip
 pip install Django==2.2.13 Pillow==10.0.1 pytz==2018.5
 ```
 
-## ≡ƒÉÿ Optional: PostgreSQL Setup
+<a id="postgresql-setup"></a>
+
+## 🛢 Optional: PostgreSQL Setup
 Run with Postgres instead of SQLite.
 
 1) Install PostgreSQL (if needed)
 - Get it from https://www.postgresql.org/download/ and ensure the service is running. Having `psql` on PATH helps for `dbshell`.
 
 2) Point Django at Postgres
-- Option A ΓÇö disable the SQLite override (use base Postgres settings in `btre/settings.py`):
+- Option A — disable the SQLite override (use base Postgres settings in `btre/settings.py`):
 ```powershell
 Rename-Item .\btre\local_settings.py local_settings.backup.py
 ```
-- Option B ΓÇö keep `local_settings.py` but make it Postgres (replace DB block):
+- Option B — keep `local_settings.py` but make it Postgres (replace DB block):
 ```python
 # btre/local_settings.py
 DATABASES = {
@@ -254,8 +273,10 @@ If `dbshell` cannot find `psql`, add your PostgreSQL `bin` folder to PATH or use
 
 Restore SQLite by renaming the file back to `btre/local_settings.py`.
 
-## ≡ƒºæΓÇì≡ƒÆ╗ VS Code Tips
-- Interpreter: Command Palette ΓåÆ "Python: Select Interpreter" ΓåÆ pick `btre`
+<a id="vscode-tips"></a>
+
+## 💡 VS Code Tips
+- Interpreter: Command Palette → "Python: Select Interpreter" → pick `btre`
 - Debugging: add a Django config for `manage.py runserver`
 
 Example `.vscode/launch.json` (optional):
@@ -275,45 +296,55 @@ Example `.vscode/launch.json` (optional):
 }
 ```
 
-## ≡ƒû╝∩╕Å Static & Media
+<a id="static-and-media"></a>
+
+## 🖼 Static & Media
 - Static files are served from `btre/static/` in dev.
 - Uploaded listing photos are stored in `media/`.
 - The Lightbox loader is inlined to avoid missing GIFs during dev.
 
-## ≡ƒöÉ Admin & Data
+<a id="admin-and-data"></a>
+
+## 🔐 Admin & Data
 1. Create a superuser: `python manage.py createsuperuser`
 2. Log in at `/admin` and add at least one `Realtor`
 3. Create `Listing` entries (each references a `Realtor`)
 
-## ≡ƒ¢á∩╕Å Troubleshooting
+<a id="troubleshooting"></a>
+
+## 🐛 Troubleshooting
 - Conda solver issues with old packages: this project installs Django via pip and `psycopg2` via conda (`2.8.6`) compatible with Python 3.8.
 - psycopg2 build failures on Windows: avoid building wheels; rely on conda `psycopg2` per `environment.yml`.
-- Static 404s: ensure files live under `btre/static/` and youΓÇÖre using `runserver`.
-- Postgres connection errors: confirm credentials in `btre/settings.py` and that `local_settings.py` isnΓÇÖt overriding to SQLite.
+- Static 404s: ensure files live under `btre/static/` and you're using `runserver`.
+- Postgres connection errors: confirm credentials in `btre/settings.py` and that `local_settings.py` isn't overriding to SQLite.
 - Port already in use: run `python manage.py runserver 8001`.
 
-## ≡ƒÜó Deployment Notes
+<a id="deployment-notes"></a>
+
+## 🚢 Deployment Notes
 - Set `DEBUG = False` and configure `ALLOWED_HOSTS`.
 - Provide a strong `SECRET_KEY` via environment or a secure settings module.
 - Use PostgreSQL (or another production DB) and TLS.
 - Run `python manage.py collectstatic` and serve static files via your web server/CDN.
 - Use a WSGI server (gunicorn/uwsgi) behind a reverse proxy.
 
-## ≡ƒöù References
-- Django 2.2 docs ΓÇö https://docs.djangoproject.com/en/2.2/
-- Conda environments ΓÇö https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
-- Django static files ΓÇö https://docs.djangoproject.com/en/2.2/howto/static-files/
-- Deployment checklist ΓÇö https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/
+<a id="references"></a>
+
+## 📚 References
+- Django 2.2 docs — https://docs.djangoproject.com/en/2.2/
+- Conda environments — https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
+- Django static files — https://docs.djangoproject.com/en/2.2/howto/static-files/
+- Deployment checklist — https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/
 
 ---
 
-## ≡ƒÖÅ Acknowledgments
-- Brad Traversy ΓÇö original BT Real Estate tutorial and inspiration: https://github.com/bradtraversy/btre_project
+## 🙏 Acknowledgments
+- Brad Traversy — original BT Real Estate tutorial and inspiration: https://github.com/bradtraversy/btre_project
 - Django core team and contributors for a solid web framework
 - Frontend assets: Bootstrap, Font Awesome, Lightbox
 - Conda community for reliable Python packaging on Windows
 
-## ≡ƒô₧ Support
+## 💬 Support
 If you run into issues or have questions:
 - Check the Issues page: https://github.com/itsA-D/btre_project/issues
 - Open a new issue with details about your OS, Python version, and steps to reproduce
@@ -321,4 +352,4 @@ If you run into issues or have questions:
 
 ---
 
-**Made with Γ¥ñ∩╕Å by [itsA-D](https://github.com/itsA-D)**
+**Made with ❤️ by [itsA-D](https://github.com/itsA-D)**
