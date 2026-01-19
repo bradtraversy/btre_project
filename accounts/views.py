@@ -66,6 +66,7 @@ def dashboard(request):
   user_contacts = Contact.objects.order_by('-contact_date').filter(user_id=request.user.id)
 
   context = {
-    'contacts': user_contacts
+    'contacts': user_contacts,
+    'con': user_contacts
   }
   return render(request, 'accounts/dashboard.html', context)
